@@ -1,0 +1,435 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		000000000000000000000001 /* main.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = main.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000002 /* AppDelegate.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppDelegate.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000003 /* KeyboardLock.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = KeyboardLock.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000004 /* SessionTap.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SessionTap.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000005 /* KeyboardIcon.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = KeyboardIcon.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000006 /* StatusMenu.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = StatusMenu.swift;
+			sourceTree = "<group>";
+		};
+		100000000000000000000006 /* AccessGuide.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AccessGuide.swift;
+			sourceTree = "<group>";
+		};
+		200000000000000000000006 /* CapsLock.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CapsLock.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000007 /* AppIcon.icns */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.icns;
+			path = AppIcon.icns;
+			sourceTree = "<group>";
+		};
+		000000000000000000000008 /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		000000000000000000000009 /* KeyClean Sources */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000001 /* main.swift */,
+				000000000000000000000002 /* AppDelegate.swift */,
+				000000000000000000000003 /* KeyboardLock.swift */,
+				000000000000000000000004 /* SessionTap.swift */,
+				000000000000000000000005 /* KeyboardIcon.swift */,
+				000000000000000000000006 /* StatusMenu.swift */,
+				100000000000000000000006 /* AccessGuide.swift */,
+				200000000000000000000006 /* CapsLock.swift */,
+				000000000000000000000007 /* AppIcon.icns */,
+				000000000000000000000008 /* Info.plist */,
+			);
+			path = KeyClean;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000A /* KeyboardLockTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = KeyboardLockTests.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000B /* MenuTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MenuTests.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000C /* Test Sources */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000000A /* KeyboardLockTests.swift */,
+				00000000000000000000000B /* MenuTests.swift */,
+			);
+			path = KeyCleanTests;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000D /* KeyClean.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			path = KeyClean.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		00000000000000000000000E /* KeyCleanTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			path = KeyCleanTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		00000000000000000000000F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000000D /* KeyClean.app */,
+				00000000000000000000000E /* KeyCleanTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000010 /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000009 /* KeyClean Sources */,
+				00000000000000000000000C /* Test Sources */,
+				00000000000000000000000F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000011 /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 1.3;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		000000000000000000000012 /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 1.3;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		000000000000000000000013 /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000011 /* Project Debug */,
+				000000000000000000000012 /* Project Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000014 /* KeyClean Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = local.keyclean.macos;
+                CODE_SIGN_IDENTITY = "Apple Development";
+                DEVELOPMENT_TEAM = B327VPF7C5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = KeyClean/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KeyClean;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "KeyClean";
+			};
+			name = Debug;
+		};
+		000000000000000000000015 /* KeyClean Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = local.keyclean.macos;
+                CODE_SIGN_IDENTITY = "Apple Development";
+                DEVELOPMENT_TEAM = B327VPF7C5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = KeyClean/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KeyClean;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "KeyClean";
+			};
+			name = Release;
+		};
+		000000000000000000000016 /* KeyClean configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000014 /* KeyClean Debug */,
+				000000000000000000000015 /* KeyClean Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000017 /* KeyClean main.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000001 /* main.swift */;
+		};
+		000000000000000000000018 /* KeyClean AppDelegate.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000002 /* AppDelegate.swift */;
+		};
+		000000000000000000000019 /* KeyClean KeyboardLock.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000003 /* KeyboardLock.swift */;
+		};
+		00000000000000000000001A /* KeyClean SessionTap.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000004 /* SessionTap.swift */;
+		};
+		00000000000000000000001B /* KeyClean KeyboardIcon.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000005 /* KeyboardIcon.swift */;
+		};
+		00000000000000000000001C /* KeyClean StatusMenu.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000006 /* StatusMenu.swift */;
+		};
+		10000000000000000000001C /* KeyClean AccessGuide.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 100000000000000000000006 /* AccessGuide.swift */;
+		};
+		20000000000000000000001C /* KeyClean CapsLock.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 200000000000000000000006 /* CapsLock.swift */;
+		};
+		00000000000000000000001D /* KeyClean Sources build phase */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000017 /* KeyClean main.swift */,
+				000000000000000000000018 /* KeyClean AppDelegate.swift */,
+				000000000000000000000019 /* KeyClean KeyboardLock.swift */,
+				00000000000000000000001A /* KeyClean SessionTap.swift */,
+				00000000000000000000001B /* KeyClean KeyboardIcon.swift */,
+				00000000000000000000001C /* KeyClean StatusMenu.swift */,
+				10000000000000000000001C /* KeyClean AccessGuide.swift */,
+				20000000000000000000001C /* KeyClean CapsLock.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000001E /* KeyClean Frameworks build phase */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000001F /* KeyClean AppIcon.icns */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000007 /* AppIcon.icns */;
+		};
+		000000000000000000000020 /* KeyClean Resources build phase */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000001F /* KeyClean AppIcon.icns */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000021 /* KeyClean */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000016 /* KeyClean configurations */;
+			buildPhases = (
+				00000000000000000000001D /* KeyClean Sources build phase */,
+				00000000000000000000001E /* KeyClean Frameworks build phase */,
+				000000000000000000000020 /* KeyClean Resources build phase */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = KeyClean;
+			productName = KeyClean;
+			productReference = 00000000000000000000000D /* KeyClean.app */;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000022 /* KeyCleanTests Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = local.keyclean.macos.tests;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		000000000000000000000023 /* KeyCleanTests Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = local.keyclean.macos.tests;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		000000000000000000000024 /* KeyCleanTests configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000022 /* KeyCleanTests Debug */,
+				000000000000000000000023 /* KeyCleanTests Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000025 /* KeyCleanTests KeyboardLock.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000003 /* KeyboardLock.swift */;
+		};
+		000000000000000000000026 /* KeyCleanTests SessionTap.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000004 /* SessionTap.swift */;
+		};
+		000000000000000000000027 /* KeyCleanTests KeyboardIcon.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000005 /* KeyboardIcon.swift */;
+		};
+		000000000000000000000028 /* KeyCleanTests StatusMenu.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000006 /* StatusMenu.swift */;
+		};
+		100000000000000000000028 /* KeyCleanTests AccessGuide.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 100000000000000000000006 /* AccessGuide.swift */;
+		};
+		200000000000000000000028 /* KeyCleanTests CapsLock.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 200000000000000000000006 /* CapsLock.swift */;
+		};
+		000000000000000000000029 /* KeyCleanTests KeyboardLockTests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000A /* KeyboardLockTests.swift */;
+		};
+		00000000000000000000002A /* KeyCleanTests MenuTests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000B /* MenuTests.swift */;
+		};
+		00000000000000000000002B /* KeyCleanTests Sources build phase */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000025 /* KeyCleanTests KeyboardLock.swift */,
+				000000000000000000000026 /* KeyCleanTests SessionTap.swift */,
+				000000000000000000000027 /* KeyCleanTests KeyboardIcon.swift */,
+				000000000000000000000028 /* KeyCleanTests StatusMenu.swift */,
+				100000000000000000000028 /* KeyCleanTests AccessGuide.swift */,
+				200000000000000000000028 /* KeyCleanTests CapsLock.swift */,
+				000000000000000000000029 /* KeyCleanTests KeyboardLockTests.swift */,
+				00000000000000000000002A /* KeyCleanTests MenuTests.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000002C /* KeyCleanTests Frameworks build phase */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000002D /* KeyCleanTests Resources build phase */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000002E /* KeyCleanTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000024 /* KeyCleanTests configurations */;
+			buildPhases = (
+				00000000000000000000002B /* KeyCleanTests Sources build phase */,
+				00000000000000000000002C /* KeyCleanTests Frameworks build phase */,
+				00000000000000000000002D /* KeyCleanTests Resources build phase */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = KeyCleanTests;
+			productName = KeyCleanTests;
+			productReference = 00000000000000000000000E /* KeyCleanTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		00000000000000000000002F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = 000000000000000000000013 /* Project configurations */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ru,
+				Base,
+			);
+			mainGroup = 000000000000000000000010 /* Root */;
+			productRefGroup = 00000000000000000000000F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000021 /* KeyClean */,
+				00000000000000000000002E /* KeyCleanTests */,
+			);
+		};
+	};
+	rootObject = 00000000000000000000002F /* Project object */;
+}
