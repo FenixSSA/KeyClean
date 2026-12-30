@@ -105,6 +105,8 @@ Issues and pull requests are welcome. For permission or keyboard-filtering issue
 
 ## License
 
+Copyright © 2026 FenixSSA and contributors.
+
 KeyClean is released under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for copyright and attribution information.
 
 This project is independent and is not affiliated with Apple.
