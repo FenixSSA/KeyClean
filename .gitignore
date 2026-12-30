@@ -11,3 +11,10 @@ build/
 *.p12
 *.mobileprovision
 *.provisionprofile
+
+# Local signing configuration and credentials
+Config/Signing.local.xcconfig
+*.pem
+*.key
+.env
+.env.*

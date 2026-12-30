@@ -1,39 +1,110 @@
-# KeyClean 1.3
+# KeyClean
 
-Утилита для чистки клавиатуры. Приложение работает из строки меню macOS. Главного окна и значка в Dock нет.
+**Clean your Mac keyboard without accidental keystrokes.**
 
-1. Откройте `/Applications/KeyClean.app`. В строке меню нажмите клавиатуру → **Проверить доступ…**. При попытке блокировки без нужного разрешения откроется тот же помощник.
-2. В строке **Мониторинг ввода** нажмите **Разрешить…**. macOS откроет соответствующий раздел. Включите KeyClean. После подтверждения помощник откроет второй раздел, если доступ к нему ещё не получен. При запросе macOS разрешите перезапуск приложения.
-3. В строке **Управление устройством и доступ к данным** нажмите **Разрешить…**, если требуется. Этот доступ позволяет управлять вводом во всех приложениях. KeyClean применяет его только для временного подавления клавиш. Если переключатель включён для старой сборки, удалите устаревшую запись кнопкой «−» и снова добавьте `/Applications/KeyClean.app` через «+». Кнопка **Показать в Finder** выделит запущенную копию. Для перехода к общей папке «Программы» в диалоге выбора файла нажмите ⇧⌘G и введите `/Applications`.
-4. Помощник проверяет действующие права macOS. Кнопка **Открыть** доступна и у подтверждённых пунктов. Когда появится «Блокировка доступна», закройте помощник и выберите **Заблокировать клавиатуру**. Дождитесь замка на значке. Только теперь начинайте чистку.
-5. Чтобы закончить раньше двух минут, нажмите значок мышью или трекпадом и выберите **Разблокировать клавиатуру**. В полноэкранном режиме подведите указатель к верхнему краю экрана и дождитесь строки меню. **Выход** тоже снимает блокировку.
+KeyClean is a lightweight, native macOS menu bar utility that temporarily blocks keyboard input while you clean your keyboard. It requires an explicit start, leaves the mouse and trackpad available, and restores keyboard input automatically after two minutes.
 
-Через 120 секунд ввод возобновляется автоматически. Если замок пропал, прекратите чистку. Для каждой новой блокировки требуется явная команда.
+- Swift and AppKit, with no external package dependencies.
+- macOS 13 or later; no main window or Dock icon.
+- Two-minute keyboard lock with a visible menu bar indicator and manual unlock.
+- Local operation only: no accounts, telemetry, or cloud services.
 
-## Caps Lock
+The current app interface is in Russian. This README documents the corresponding menu labels in both languages.
 
-При блокировке KeyClean запоминает только текущее состояние Caps Lock. Во время чистки программа возвращает его к исходному состоянию через IOKit. Если индикатор горел до чистки, он останется включённым. При проверке версии 1.3 на встроенной клавиатуре MacBook индикатор кратко загорался и сразу гас. KeyClean восстанавливает состояние после переключения, поэтому полностью исключить вспышку не удаётся.
+## Quick start
 
-KeyClean не меняет системное назначение Caps Lock. По [документации Apple](https://developer.apple.com/library/archive/technotes/tn2450/_index.html), переназначение может сохраняться после завершения приложения. В случае сбоя это помешало бы вернуть клавише обычное поведение. Если macOS не разрешает управление индикатором, фильтр остальных клавиш продолжает работать.
+1. Build KeyClean from source using the instructions below and place the resulting `KeyClean.app` in `/Applications` if you want to use it regularly.
+2. Open the app and click the keyboard icon in the menu bar. Select **Check permissions…** (`Проверить доступ…`) and follow the macOS permission guide. The guide may ask you to reopen KeyClean after granting a permission.
+3. Select **Lock keyboard** (`Заблокировать клавиатуру`). Wait for the padlock icon to appear before cleaning.
+4. To restore typing at any time, click the icon with your mouse or trackpad and select **Unlock keyboard** (`Разблокировать клавиатуру`). Quitting KeyClean also unlocks the keyboard.
 
-## Что остаётся под контролем macOS
+The lock expires after 120 seconds. Stop cleaning as soon as the padlock disappears. Each new lock requires an explicit menu command. In a full-screen app, move the pointer to the top of the display to reveal the menu bar.
 
-KeyClean предназначен только для чистки в активном пользовательском сеансе. Кнопка питания и Touch ID продолжают работать. После перехода на системный экран блокировки пароль можно вводить как обычно. KeyClean не управляет экраном входа и защищёнными полями.
+## Permissions and privacy
 
-При получении уведомления об уходе в сон, пробуждении, выключении или включении дисплея, смене сеанса или отключении фильтра программа снимает блокировку. Она также снимает блокировку, если система сообщает о защищённом вводе или потере активного локального сеанса. После возврата проверьте значок перед продолжением чистки.
+KeyClean uses a Core Graphics event tap in the current interactive user session. macOS requires permission for active input filtering; the setup guide detects the relevant permissions independently.
 
-Фильтр распознаёт переданные macOS события яркости, звука, воспроизведения, перемотки и подсветки. Если действие обрабатывается системой или прошивкой раньше, оно может сработать. Это касается и некоторых клавиш запуска системных функций. Не используйте KeyClean как средство защиты компьютера.
+| Permission | Purpose |
+| --- | --- |
+| Input Monitoring | macOS may require this while granting access to the input-control capability. |
+| Accessibility / Device Control and Data Access | Allows the active event tap to suppress keyboard input. |
 
-## Как устроено
+On macOS 27.0–27.2, the control permission may appear as **Device Control and Data Access** (`Управление устройством и доступ к данным`); on macOS 27.3 or later, the guide uses **System & App Protection Override**. On earlier systems, it is labeled Accessibility (`Универсальный доступ`). Follow the system settings links in the KeyClean permission guide. If macOS retains permission for an older signed copy, remove that stale entry and add the actual running app again. The guide can reveal the app in Finder.
 
-В режиме блокировки создаётся один активный фильтр Core Graphics текущего сеанса. В маску входят `keyDown`, `keyUp`, `flagsChanged` и `systemDefined`. Для обычных клавиш проверяется только тип события. В группе системных событий фильтр обрабатывает лишь нажатия и отпускания известных вспомогательных клавиш подтипа `NX_SUBTYPE_AUX_CONTROL_BUTTONS`. Дополнительные кнопки мыши, питание, системные уведомления и неизвестные подтипы пропускаются.
+The event tap exists **only while the keyboard is locked**. KeyClean checks event types, not typed text, and retains no keystrokes. It sends no data over the network, creates no synthetic keyboard events, and does not change the system keyboard layout or remap any key.
 
-Программа не читает символы, не сохраняет ввод, не отправляет данные и не создаёт синтетических событий. В обычном режиме фильтра нет. Помощник проверяет доступ к мониторингу и управлению по отдельности. Для активной фильтрации требуется разрешение PostEvent. Если оно уже действует, программа не требует отдельно выдавать право мониторинга. При выдаче доступа к мониторингу macOS может перезапустить приложение. Для продолжения настройки сохраняется только время окончания трёхминутного периода ожидания. Подробности об этом разрешении есть в [разъяснении Apple](https://developer.apple.com/forums/thread/857997).
+## Safety and limitations
 
-## Сборка и проверка
+KeyClean is a convenience tool for cleaning, not a security or parental-control solution.
 
-Откройте `KeyClean.xcodeproj` в Xcode. Выберите схему **KeyClean** и **My Mac**. Для запуска используйте ⌘R, для проверки — ⌘U. Перед запуском из Xcode завершите установленную копию через меню. KeyClean подписан сертификатом Apple Development. Для сохранения идентичности при сборке используйте ту же команду разработчика и идентификатор приложения. После изменения подписи macOS может повторно запросить доступ.
+- Power, Touch ID, the macOS login screen and protected input remain controlled by the operating system. Hardware and firmware may handle some keys before macOS delivers their events to an app.
+- Keyboard locking ends if macOS reports a sleep/wake, display power, session change, secure input, or event-tap failure. Check the menu bar icon after any such event.
+- Supported auxiliary keys (brightness, volume, playback and backlight) are filtered when the corresponding events reach the tap. System-handled actions may still occur.
+- KeyClean preserves the initial Caps Lock state through IOKit. A brief LED flash was observed on a built-in MacBook keyboard before the original state was restored. Complete suppression of that hardware flash is not guaranteed.
 
-Приложение рассчитано на macOS 13 и новее. Для тестов в Xcode 27.3 нужна macOS 14 или новее. Пакеты и внешние библиотеки не требуются. В тестах системный фильтр заменён имитацией. Они не блокируют физическую клавиатуру.
+## Build from source
 
-Для ручной проверки откройте пустой документ TextEdit. Убедитесь, что до блокировки ввод работает. Во время блокировки попробуйте ввести символы и выделить текст мышью. Проверьте снятие через меню. В отдельном цикле оставьте блокировку на 120 секунд и проверьте возврат ввода без действий в меню.
+### Requirements
+
+- macOS 13 or later.
+- Xcode with an appropriate macOS SDK; test target requires macOS 14 or later.
+- No Swift Package Manager, Homebrew or other third-party dependencies.
+
+Clone the repository and open the Xcode project:
+
+```sh
+git clone https://github.com/FenixSSA/KeyClean.git
+cd KeyClean
+open KeyClean.xcodeproj
+```
+
+Choose the **KeyClean** scheme and **My Mac** destination. Use **Run** (⌘R) to launch, or build from the command line:
+
+```sh
+xcodebuild -project KeyClean.xcodeproj \
+  -scheme KeyClean \
+  -configuration Release \
+  -destination 'platform=macOS' \
+  -derivedDataPath build/DerivedData \
+  build
+```
+
+The resulting app is in `build/DerivedData/Build/Products/Release/KeyClean.app`. The default local build uses ad hoc signing. For a stable identity across rebuilds, create the ignored `Config/Signing.local.xcconfig` file with your own signing identity and developer team, for example:
+
+```xcconfig
+CODE_SIGN_IDENTITY = Apple Development
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+```
+
+macOS may require permissions to be granted again if the signing identity or bundle identifier changes. Quit an installed copy of KeyClean through its menu before launching another build from Xcode.
+
+### Tests
+
+```sh
+xcodebuild -project KeyClean.xcodeproj \
+  -scheme KeyClean \
+  -destination 'platform=macOS' \
+  -derivedDataPath build/DerivedData \
+  test
+```
+
+The unit tests use a simulated event tap rather than locking the physical keyboard. For a manual check, open an empty TextEdit document, confirm typing works before locking, then verify typing is suppressed while mouse selection remains available. Test both manual unlock and automatic unlock after 120 seconds.
+
+## Architecture
+
+- `KeyboardLock.swift` owns the lock state and unlock timer on the main run loop.
+- `SessionTap.swift` creates the temporary Core Graphics session event tap.
+- `CapsLock.swift` restores the initial Caps Lock state when supported by macOS.
+- `AccessGuide.swift` and `StatusMenu.swift` provide the setup guide and menu controls.
+
+The event mask includes key down, key up, modifier changes, and known auxiliary keyboard events. Additional mouse buttons, power events, unknown system event subtypes, and system notifications are not blocked.
+
+## Contributing
+
+Issues and pull requests are welcome. For permission or keyboard-filtering issues, include the macOS version, Mac model and a reproducible sequence of actions; do not include typed text or private system logs. Keep changes focused and use the simulated event-tap tests before testing on a physical keyboard.
+
+## License
+
+KeyClean is released under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for copyright and attribution information.
+
+This project is independent and is not affiliated with Apple.

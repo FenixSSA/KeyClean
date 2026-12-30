@@ -1,0 +1,5 @@
+// Portable local signing for source builds of KeyClean.
+// Set a stable development identity in the ignored Signing.local.xcconfig.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+#include? "Signing.local.xcconfig"

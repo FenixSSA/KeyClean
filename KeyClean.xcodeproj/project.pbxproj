@@ -52,6 +52,12 @@
 			path = CapsLock.swift;
 			sourceTree = "<group>";
 		};
+		300000000000000000000006 /* Signing.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Config/Signing.xcconfig;
+			sourceTree = SOURCE_ROOT;
+		};
 		000000000000000000000007 /* AppIcon.icns */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = image.icns;
@@ -128,6 +134,7 @@
 			children = (
 				000000000000000000000009 /* KeyClean Sources */,
 				00000000000000000000000C /* Test Sources */,
+				300000000000000000000006 /* Signing.xcconfig */,
 				00000000000000000000000F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -189,10 +196,9 @@
 		};
 		000000000000000000000014 /* KeyClean Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 300000000000000000000006 /* Signing.xcconfig */;
 			buildSettings = {
 				PRODUCT_BUNDLE_IDENTIFIER = local.keyclean.macos;
-                CODE_SIGN_IDENTITY = "Apple Development";
-                DEVELOPMENT_TEAM = B327VPF7C5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_APP_SANDBOX = NO;
 				INFOPLIST_FILE = KeyClean/Info.plist;
@@ -204,10 +210,9 @@
 		};
 		000000000000000000000015 /* KeyClean Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 300000000000000000000006 /* Signing.xcconfig */;
 			buildSettings = {
 				PRODUCT_BUNDLE_IDENTIFIER = local.keyclean.macos;
-                CODE_SIGN_IDENTITY = "Apple Development";
-                DEVELOPMENT_TEAM = B327VPF7C5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_APP_SANDBOX = NO;
 				INFOPLIST_FILE = KeyClean/Info.plist;
